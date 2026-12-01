@@ -35,3 +35,14 @@ class ProductRepository:
 
         updated_val : ProductResponse = self.products[str(sku)].model_copy(update=changed_val)
         return updated_val
+
+
+    def get_by_id(self, product_id):
+        return self.products.get(product_id)
+
+    def delete(self, product_id) -> bool:
+        if product_id not in self.products:
+            return False
+
+        del self.products[product_id]
+        return True
